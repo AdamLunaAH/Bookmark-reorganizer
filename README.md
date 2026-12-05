@@ -1,54 +1,35 @@
-# reorganize_bookmarks (C# version)
+# Bookmark reorganizer
 
-C# port of the Python bookmark reorganizer. Takes one or more browser bookmarks exports (Netscape Bookmark File format) and rebuilds the file so every bookmark is grouped into one folder per website.
+## Basic Functions
 
-## What it does
+- multiple bookmark-files input
+- Pools every bookmark in the file/files together, no matter which old folder it lived in (toolbar root, subfolders, nested subfolders, etc).
+- Groups the pooled bookmarks by domain (`wikipedia.com`, `youtube.com`, ...), merging subdomains like `www.` and `m.` into the same folder.
+- Creates one new folder per domain, sorted alphabetically.
+- Sorts the bookmarks inside each domain folder alphabetically by URL.
+- Wraps all the new domain folders inside a single "Favourites bar" folder, so the result still shows up on the browser's bookmarks toolbar.
 
-Identical behaviour to the Python version:
+## Expanded functions
 
-1. Pools **every** bookmark from all input files, discarding all old folders.
-2. Groups bookmarks by registrable domain (`wikipedia.com`, `youtube.com`, …), merging subdomains like `www.` and `m.` into the same folder.
-3. Creates one new folder per domain, sorted alphabetically.
-4. Sorts the bookmarks inside each domain folder alphabetically by URL.
-5. Wraps everything in a single "Favourites bar" folder (toolbar-marked), preserving the original toolbar folder title.
-6. Deduplicates across multiple input files — the first occurrence of each URL wins.
-
-## Requirements
-
-- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-
-## Build
-
-```powershell
-cd Bookmark_reorganizer
-dotnet build -c Release
-```
-
-Or publish as a self-contained executable:
-
-```powershell
-dotnet publish -c Release -r win-x64 --self-contained
-```
+- Option to sort the domains in Alphanumeric folders (with an extra folder for other domains (Internationalized domain name, etc )) ex. folder "A" for domains that start with "A". Within the folder the domains should be sorted in Alphanumeric order
+- Option to sort the bookmarks in the domain folder in Alphanumeric-folders (and a folder for non-Alphanumeric bookmarks within the domain).
+- Option to remove language options that are included in the bookmark link, so it default to the default language when visiting the site, ex. "/en-us/", "/en/", etc.
 
 ## Usage
 
 ```powershell
-dotnet run -- <input1.html> [input2.html ...] <output.html>
+dotnet run -- <input1.html> [input2.html ...] <output.html> [--group-domains] [--group-bookmarks]
+
+dotnet run testfiles/test.html testfiles/output.html --group-domains --group-bookmarks
 ```
 
-Or after building, run the compiled binary directly:
+- `--group-domains` puts the domain folders inside alphanumeric folders (`0-9`, `A`–`Z`, `Other`; internationalized domains go in `Other`).
+- `--group-bookmarks` puts the bookmarks of each domain inside alphanumeric folders, based on the first character of the bookmark title (symbols, emoji and non-ASCII titles go in `Other`). Bookmarks stay sorted by URL within each folder.
+- Removing language options from links is not implemented yet.
 
-```powershell
-reorganize_bookmarks <input1.html> [input2.html ...] <output.html>
-```
+## Coding notes
 
-Examples:
-
-```powershell
-dotnet run -- favourites_18_07_2026.html favourites_fixed.html
-dotnet run -- chrome_bookmarks.html firefox_bookmarks.html merged_fixed.html
-```
-
-Then import `<output.html>` into your browser (e.g. Firefox: Bookmarks → Manage Bookmarks → Import and Backup → Import Bookmarks from HTML).
-
-The program prints how many bookmarks it found, how many duplicates were removed, and how many domain folders it wrote.
+- Variables and functions should have descriptive names, even if they can be quite long.
+- The code can be split into different functions and new files. It is encouraged.
+- The bookmark reorganizer will later be expanded to a include a GUI. The option that are considered are WinUI 3, WPF, and/or MAUI for desktop and Blazor and/or Angular for the web.
+- It does not need to copy anything from the python version. It could be completely made from scratch. And it probably would be easier than trying to make some kind of conversion.
