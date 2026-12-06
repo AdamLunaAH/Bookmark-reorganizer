@@ -32,5 +32,5 @@ dotnet run testfiles/test.html testfiles/output.html --group-domains --group-boo
 - Variables and functions have descriptive names, even if they can be quite long.
 - The code is be split into different functions and new files.
 - The bookmark reorganizer will later be expanded to a include a GUI. The option that are considered are WinUI 3, WPF, and/or MAUI for desktop and Blazor and/or Angular for the web.
-- Is based on a Python version, but the current implementation is in C# and does not rely on the Python code.
+- Is based on a Python version, but the current implementation is in C# and does not rely on the Python code. Python version served as a reference for functionality and design decisions. Link: [Python version](https://github.com/AdamLunaAH/Bookmarkorganizer-in-python).
 
